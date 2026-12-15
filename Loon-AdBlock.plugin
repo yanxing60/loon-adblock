@@ -1,0 +1,335 @@
+#!name=全能去广告 Pro (Google & 国内 App)
+#!desc=域名级广告/追踪拦截 + 主流 App 开屏广告接口重写；仅 [Rule] 无需 MITM 即可拦截大部分广告，开启 HTTPS 解密后 [Rewrite] 生效。
+#!author=yanxing60
+#!tag=去广告, 隐私, 追踪拦截
+#!system=iOS, iPadOS
+#!date=2026-12-15
+
+# ============================================================
+# 使用说明
+# 1. 本插件包含两部分：
+#    - [Rule]：域名级 REJECT，直接拦截广告/追踪域名，无需安装证书或开启 MITM。
+#    - [Rewrite] + [MITM]：拦截主流 App 同域开屏广告/广告接口（返回空 JSON / 空内容 / 透明图），
+#      需在 Loon 中开启“HTTPS 解密 (MITM)”并安装且信任 Loon 根证书后生效。
+# 2. 与 Google & AI 分流插件同时使用时，请在 Loon -> 插件 中把本插件排在 Google & AI 插件之前，
+#    否则 doubleclick / googlesyndication 等域名会被 Google 规则先行 PROXY 而无法 REJECT。
+# 3. 若某个 App 功能异常（如分享、登录、跳转），优先注释掉“统计/归因（可按需关闭）”分组中的
+#    umeng / branch / app.link 等条目；若某个 App 开屏异常，注释 [Rewrite] 中对应一行即可。
+# 4. 修改/清理 App 缓存后重新冷启动 App，开屏广告重写才会生效。
+# ============================================================
+
+[Rule]
+
+# ============================================================
+# 1. Google / YouTube / AdMob 广告与统计
+# ============================================================
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+DOMAIN-SUFFIX,google-analytics.com,REJECT
+DOMAIN-SUFFIX,googletagmanager.com,REJECT
+DOMAIN-SUFFIX,googletagservices.com,REJECT
+DOMAIN-SUFFIX,2mdn.net,REJECT
+DOMAIN-SUFFIX,admob.com,REJECT
+DOMAIN-SUFFIX,app-measurement.com,REJECT
+DOMAIN-SUFFIX,adsafeprotected.com,REJECT
+DOMAIN-SUFFIX,moatads.com,REJECT
+DOMAIN-SUFFIX,doubleverify.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+
+# ============================================================
+# 2. 国际广告交易平台 / 展示广告 / 弹窗广告网络
+# ============================================================
+DOMAIN-SUFFIX,adnxs.com,REJECT
+DOMAIN-SUFFIX,adnxs.net,REJECT
+DOMAIN-SUFFIX,rubiconproject.com,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,openx.net,REJECT
+DOMAIN-SUFFIX,openx.com,REJECT
+DOMAIN-SUFFIX,casalemedia.com,REJECT
+DOMAIN-SUFFIX,indexww.com,REJECT
+DOMAIN-SUFFIX,contextweb.com,REJECT
+DOMAIN-SUFFIX,pulsepoint.com,REJECT
+DOMAIN-SUFFIX,sovrn.com,REJECT
+DOMAIN-SUFFIX,lijit.com,REJECT
+DOMAIN-SUFFIX,gumgum.com,REJECT
+DOMAIN-SUFFIX,media.net,REJECT
+DOMAIN-SUFFIX,teads.tv,REJECT
+DOMAIN-SUFFIX,smartadserver.com,REJECT
+DOMAIN-SUFFIX,adform.net,REJECT
+DOMAIN-SUFFIX,flashtalking.com,REJECT
+DOMAIN-SUFFIX,sizmek.com,REJECT
+DOMAIN-SUFFIX,serving-sys.com,REJECT
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,bidswitch.net,REJECT
+DOMAIN-SUFFIX,criteo.com,REJECT
+DOMAIN-SUFFIX,criteo.net,REJECT
+DOMAIN-SUFFIX,taboola.com,REJECT
+DOMAIN-SUFFIX,outbrain.com,REJECT
+DOMAIN-SUFFIX,revcontent.com,REJECT
+DOMAIN-SUFFIX,mgid.com,REJECT
+DOMAIN-SUFFIX,sharethrough.com,REJECT
+DOMAIN-SUFFIX,3lift.com,REJECT
+DOMAIN-SUFFIX,tremorhub.com,REJECT
+DOMAIN-SUFFIX,tremorvideo.com,REJECT
+DOMAIN-SUFFIX,spotxchange.com,REJECT
+DOMAIN-SUFFIX,spotx.tv,REJECT
+DOMAIN-SUFFIX,yieldmo.com,REJECT
+DOMAIN-SUFFIX,districtm.io,REJECT
+DOMAIN-SUFFIX,advertising.com,REJECT
+DOMAIN-SUFFIX,atwola.com,REJECT
+DOMAIN-SUFFIX,yieldmanager.com,REJECT
+DOMAIN-SUFFIX,bluelithium.com,REJECT
+DOMAIN-SUFFIX,zedo.com,REJECT
+DOMAIN-SUFFIX,simpli.fi,REJECT
+DOMAIN-SUFFIX,adroll.com,REJECT
+DOMAIN-SUFFIX,adsrvr.org,REJECT
+DOMAIN-SUFFIX,1rx.io,REJECT
+DOMAIN-SUFFIX,stickyadstv.com,REJECT
+DOMAIN-SUFFIX,mathtag.com,REJECT
+DOMAIN-SUFFIX,turn.com,REJECT
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN-SUFFIX,an.facebook.com,REJECT
+DOMAIN-SUFFIX,infolinks.com,REJECT
+DOMAIN-SUFFIX,adcash.com,REJECT
+DOMAIN-SUFFIX,propellerads.com,REJECT
+DOMAIN-SUFFIX,onclickads.net,REJECT
+DOMAIN-SUFFIX,popads.net,REJECT
+DOMAIN-SUFFIX,popcash.net,REJECT
+DOMAIN-SUFFIX,adsterra.com,REJECT
+DOMAIN-SUFFIX,hilltopads.net,REJECT
+DOMAIN-SUFFIX,clickadu.com,REJECT
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,trafficjunky.com,REJECT
+DOMAIN-SUFFIX,plugrush.com,REJECT
+DOMAIN-SUFFIX,ero-advertising.com,REJECT
+DOMAIN-SUFFIX,adxpansion.com,REJECT
+
+# ============================================================
+# 3. 移动 App 广告 SDK（海外）
+# ============================================================
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+DOMAIN-SUFFIX,applovin.com,REJECT
+DOMAIN-SUFFIX,applvn.com,REJECT
+DOMAIN-SUFFIX,ironsrc.com,REJECT
+DOMAIN-SUFFIX,ironsrc.mobi,REJECT
+DOMAIN-SUFFIX,supersonicads.com,REJECT
+DOMAIN-SUFFIX,vungle.com,REJECT
+DOMAIN-SUFFIX,vungleapi.com,REJECT
+DOMAIN-SUFFIX,chartboost.com,REJECT
+DOMAIN-SUFFIX,mintegral.com,REJECT
+DOMAIN-SUFFIX,mintegral.net,REJECT
+DOMAIN-SUFFIX,inmobi.com,REJECT
+DOMAIN-SUFFIX,inmobi.cn,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,adcolony.com,REJECT
+DOMAIN-SUFFIX,tapjoy.com,REJECT
+DOMAIN-SUFFIX,tapjoyads.com,REJECT
+DOMAIN-SUFFIX,fyber.com,REJECT
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
+DOMAIN-SUFFIX,smaato.com,REJECT
+DOMAIN-SUFFIX,smaato.net,REJECT
+DOMAIN-SUFFIX,moloco.com,REJECT
+DOMAIN-SUFFIX,liftoff.io,REJECT
+DOMAIN-SUFFIX,digitalturbine.com,REJECT
+DOMAIN-SUFFIX,mopub.com,REJECT
+DOMAIN-SUFFIX,appnext.com,REJECT
+DOMAIN-SUFFIX,pollfish.com,REJECT
+DOMAIN-SUFFIX,startapp.com,REJECT
+
+# ============================================================
+# 4. 统计 / 归因 / 追踪（可按需关闭：如某 App 登录/分享/跳转异常可注释对应条目）
+# ============================================================
+DOMAIN-SUFFIX,adjust.com,REJECT
+DOMAIN-SUFFIX,appsflyer.com,REJECT
+DOMAIN-SUFFIX,branch.io,REJECT
+DOMAIN-SUFFIX,app.link,REJECT
+DOMAIN-SUFFIX,bnc.lt,REJECT
+DOMAIN-SUFFIX,kochava.com,REJECT
+DOMAIN-SUFFIX,singular.net,REJECT
+DOMAIN-SUFFIX,tenjin.com,REJECT
+DOMAIN-SUFFIX,mixpanel.com,REJECT
+DOMAIN-SUFFIX,segment.com,REJECT
+DOMAIN-SUFFIX,segment.io,REJECT
+DOMAIN-SUFFIX,amplitude.com,REJECT
+DOMAIN-SUFFIX,heap.io,REJECT
+DOMAIN-SUFFIX,heapanalytics.com,REJECT
+DOMAIN-SUFFIX,hotjar.com,REJECT
+DOMAIN-SUFFIX,hotjar.io,REJECT
+DOMAIN-SUFFIX,fullstory.com,REJECT
+DOMAIN-SUFFIX,mouseflow.com,REJECT
+DOMAIN-SUFFIX,crazyegg.com,REJECT
+DOMAIN-SUFFIX,clarity.ms,REJECT
+DOMAIN-SUFFIX,statcounter.com,REJECT
+DOMAIN-SUFFIX,histats.com,REJECT
+DOMAIN-SUFFIX,quantserve.com,REJECT
+DOMAIN-SUFFIX,quantcount.com,REJECT
+DOMAIN-SUFFIX,quantcast.com,REJECT
+DOMAIN-SUFFIX,scorecardresearch.com,REJECT
+DOMAIN-SUFFIX,comscore.com,REJECT
+DOMAIN-SUFFIX,chartbeat.com,REJECT
+DOMAIN-SUFFIX,chartbeat.net,REJECT
+DOMAIN-SUFFIX,omtrdc.net,REJECT
+DOMAIN-SUFFIX,2o7.net,REJECT
+DOMAIN-SUFFIX,demdex.net,REJECT
+DOMAIN-SUFFIX,everesttech.net,REJECT
+DOMAIN-SUFFIX,adobedtm.com,REJECT
+DOMAIN-SUFFIX,krxd.net,REJECT
+DOMAIN-SUFFIX,bluekai.com,REJECT
+DOMAIN-SUFFIX,exelator.com,REJECT
+DOMAIN-SUFFIX,lotame.com,REJECT
+DOMAIN-SUFFIX,crwdcntrl.net,REJECT
+DOMAIN-SUFFIX,rlcdn.com,REJECT
+DOMAIN-SUFFIX,agkn.com,REJECT
+DOMAIN-SUFFIX,id5-sync.com,REJECT
+DOMAIN-SUFFIX,appmetrica.yandex.com,REJECT
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,umengcloud.com,REJECT
+DOMAIN-SUFFIX,umsns.com,REJECT
+DOMAIN-SUFFIX,cnzz.com,REJECT
+DOMAIN-SUFFIX,talkingdata.com,REJECT
+DOMAIN-SUFFIX,talkingdata.net,REJECT
+DOMAIN-SUFFIX,growingio.com,REJECT
+DOMAIN-SUFFIX,sensorsdata.cn,REJECT
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+DOMAIN-SUFFIX,admaster.com.cn,REJECT
+DOMAIN-SUFFIX,mmstat.com,REJECT
+DOMAIN-SUFFIX,data.mistat.xiaomi.com,REJECT
+
+# ============================================================
+# 5. 国内广告联盟 / App 专属广告子域
+# ============================================================
+# 腾讯广点通 / 优量汇
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,ad.qq.com,REJECT
+DOMAIN-SUFFIX,ads.qq.com,REJECT
+DOMAIN-SUFFIX,adx.qq.com,REJECT
+DOMAIN-SUFFIX,ad.video.qq.com,REJECT
+DOMAIN-SUFFIX,news.ssp.qq.com,REJECT
+
+# 百度联盟 / 百度移动广告（Mobads）
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN-SUFFIX,wm.baidu.com,REJECT
+DOMAIN-SUFFIX,e.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.baidustatic.com,REJECT
+DOMAIN-SUFFIX,dup.baidustatic.com,REJECT
+DOMAIN-SUFFIX,union.baidu.com,REJECT
+
+# 阿里妈妈 / 阿里广告与追踪
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,alimama.com,REJECT
+DOMAIN-SUFFIX,alimama.cn,REJECT
+DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
+DOMAIN-SUFFIX,adash.m.taobao.com,REJECT
+DOMAIN-SUFFIX,adash.taobao.com,REJECT
+DOMAIN-SUFFIX,adashx.m.taobao.com,REJECT
+
+# 字节跳动穿山甲 / 巨量引擎
+DOMAIN-SUFFIX,ad.oceanengine.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+
+# 快手广告
+DOMAIN-SUFFIX,ad.kuaishou.com,REJECT
+DOMAIN-SUFFIX,adx.kuaishou.com,REJECT
+
+# 微博 / 新浪广告
+DOMAIN-SUFFIX,ad.weibo.com,REJECT
+DOMAIN-SUFFIX,ads.weibo.com,REJECT
+DOMAIN-SUFFIX,ad.sina.com.cn,REJECT
+DOMAIN-SUFFIX,ads.sina.com.cn,REJECT
+DOMAIN-SUFFIX,sinaads.sina.com.cn,REJECT
+DOMAIN-SUFFIX,sax.sina.com.cn,REJECT
+DOMAIN-SUFFIX,sax.sina.cn,REJECT
+DOMAIN-SUFFIX,beacon.sina.com.cn,REJECT
+
+# 手机厂商广告
+DOMAIN-SUFFIX,ad.xiaomi.com,REJECT
+DOMAIN-SUFFIX,ade.mi.com,REJECT
+DOMAIN-SUFFIX,ad.mi.com,REJECT
+DOMAIN-SUFFIX,ads.huawei.com,REJECT
+DOMAIN-SUFFIX,adx-drcn.hispace.dbankcloud.cn,REJECT
+DOMAIN-SUFFIX,ads.oppo.com,REJECT
+DOMAIN-SUFFIX,ad.oppo.com,REJECT
+DOMAIN-SUFFIX,ads.vivo.com.cn,REJECT
+DOMAIN-SUFFIX,ad.vivo.com.cn,REJECT
+
+# 其他主流 App 广告 / 追踪子域
+DOMAIN-SUFFIX,cm.bilibili.com,REJECT
+DOMAIN-SUFFIX,ad.bilibili.com,REJECT
+DOMAIN-SUFFIX,cupid.iqiyi.com,REJECT
+DOMAIN-SUFFIX,atm.youku.com,REJECT
+DOMAIN-SUFFIX,ad.api.3g.youku.com,REJECT
+DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+DOMAIN-SUFFIX,ad.doubanio.com,REJECT
+DOMAIN-SUFFIX,ad.xiaohongshu.com,REJECT
+DOMAIN-SUFFIX,mobilead.kuwo.cn,REJECT
+DOMAIN-SUFFIX,ads.service.kugou.com,REJECT
+
+# ============================================================
+# 6. App 同域广告接口重写（需开启 Loon MITM / HTTPS 解密证书后才生效）
+# ============================================================
+[Rewrite]
+
+# 微博广告接口
+^https?:\/\/tqt\.weibo\.cn\/api\/advert\/ - reject
+^https?:\/\/tqt\.weibo\.cn\/overall\/redirect\.php\?r=(tqt_sdkad|tqtad) - reject
+^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/actionad\.php - reject
+^https?:\/\/sdkapp\.uve\.weibo\.com\/.+&sub_ad_type=splash - reject
+^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads - reject
+
+# 小红书广告 / 开屏配置 / 追踪上报
+^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d\/ads\/ - reject-dict
+^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d\/system_service\/splash_config - reject
+^https?:\/\/referee\.xiaohongshu\.com\/v\d\/stateReport - reject-dict
+
+# 百度贴吧广告
+^https?:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/getAdInfo - reject
+^https?:\/\/c\.tieba\.baidu\.com\/c\/s\/splashSchedule - reject
+
+# 高德地图开屏 / 阿里妈妈推广
+^https?:\/\/m\d\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\/ - reject
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/ - reject-200
+^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+\.gif - reject-200
+
+# 爱奇艺广告
+^https?:\/\/iface\.iqiyi\.com\/api\/getNewAdInfo - reject
+^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/fusion_switch - reject-img
+^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/show\.do - reject
+^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show - reject
+^https?:\/\/u\d\.iqiyipic\.com\/image\/[\w\/]+\/oad_ - reject
+
+# 优酷开屏
+^https?:\/\/iyes\.youku\.com\/uts\/v\d\/start - reject-200
+
+# 豆瓣广告
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* - reject-dict
+^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash - reject
+
+# 快手广告
+^https?:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ - reject
+
+# 淘宝 / 闲鱼 / 飞猪 / 大麦等阿里系 App 广告接口
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv - reject
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise - reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash - reject
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise\/ - reject
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get\/ - reject
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome\/ - reject
+
+# ============================================================
+# 7. MITM 主机名（仅包含上方 Rewrite 所需域名，尽量减少解密范围）
+# ============================================================
+[MITM]
+hostname = tqt.weibo.cn, sdkapp.uve.weibo.com, weibointl.api.weibo.cn, www.xiaohongshu.com, referee.xiaohongshu.com, c.tieba.baidu.com, m*.amap.com, m5.amap.com, amap-aos-info-nogw.amap.com, optimus-ads.amap.com, iface.iqiyi.com, iface2.iqiyi.com, act.vip.iqiyi.com, u*.iqiyipic.com, iyes.youku.com, api.douban.com, open.e.kuaishou.com, acs.m.taobao.com
+
+# 规则结束
